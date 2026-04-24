@@ -13,6 +13,13 @@
 # ─────────────────────────────────────────────────────────────────
 $ErrorActionPreference = 'Stop'
 
+# 한글 출력이 깨지지 않도록 콘솔을 UTF-8 로 전환
+try {
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+    $OutputEncoding = [System.Text.Encoding]::UTF8
+    chcp 65001 > $null
+} catch {}
+
 function Step($m) { Write-Host "`n▶ $m" -ForegroundColor Cyan }
 function Ok($m)   { Write-Host "✓ $m"  -ForegroundColor Green }
 function Warn($m) { Write-Host "⚠ $m"  -ForegroundColor Yellow }
